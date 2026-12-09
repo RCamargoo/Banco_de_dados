@@ -445,8 +445,38 @@ SELECT * FROM NAO_CONFORMIDADE_PLANO_ACAO;
 SELECT * FROM PLANO_ACAO_ACAO_CORRETIVA;
 
 -- Consultas com relacionamentos;
+
+SELECT 
+    PRO_NOME_PRODUTO,
+    LOT_NUMERO_LOTE,
+    LOT_DATA_FABRICACAO
+FROM PRODUTO 
+INNER JOIN LOTE 
+ON PRO_ID = FK_PRO_ID_PRODUTO;
+
 -- Consultas com filtros;
+
+SELECT *
+FROM PRODUTO
+WHERE PRO_NOME_PRODUTO = 'PARAFUSO';
+
 -- Consultas com ordenação;
+
+-- --------------------
+-- ISSO FOI PESQUISADO
+-- --------------------
+
+SELECT *
+FROM PRODUTO
+ORDER BY PRO_NOME_PRODUTO ASC;
+
 -- Consultas com agrupamento;
+
+SELECT
+    RDI_STATUS,
+    COUNT(*) AS QUANTIDADE
+FROM RESULTADO_DE_INSPECAO
+GROUP BY RDI_STATUS;
+
 -- Consultas utilizando funções nativas;
 -- Consultas utilizando subconsultas.
